@@ -1,0 +1,17 @@
+ALTER TABLE public.scores DROP CONSTRAINT IF EXISTS scores_within_bounds;
+
+ALTER TABLE public.scores
+  ADD CONSTRAINT scores_within_bounds CHECK (
+    CASE test_id
+      WHEN 'reaction-time'    THEN score BETWEEN 80  AND 3000
+      WHEN 'aim-trainer'      THEN score BETWEEN 100 AND 5000
+      WHEN 'sequence-memory'  THEN score BETWEEN 1   AND 60
+      WHEN 'number-memory'    THEN score BETWEEN 1   AND 50
+      WHEN 'verbal-memory'    THEN score BETWEEN 1   AND 500
+      WHEN 'chimp-test'       THEN score BETWEEN 1   AND 30
+      WHEN 'visual-memory'    THEN score BETWEEN 1   AND 60
+      WHEN 'typing-test'      THEN score BETWEEN 1   AND 250
+      WHEN 'click-speed'      THEN score BETWEEN 1   AND 20
+      ELSE false
+    END
+  );
